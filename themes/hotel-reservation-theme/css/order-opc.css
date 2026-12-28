@@ -10,7 +10,7 @@
 }
 #order-opc input.form-control {
 	height: 40px;
-	border-radius: 4px;
+	border-radius: var(--field-radius, 8px);
 }
 #order-opc .box {
 	padding-bottom: 20px;
@@ -288,7 +288,7 @@
 .product_price_detail_block .product_quantity_block, .product_price_detail_block .price_block {
 	display: inline-block;
     padding: 10px 15px 0px 0px;
-    border-radius: 6px;
+    border-radius: var(--box-radius, 8px);
 }
 .order-detail-content .product_quantity_detial {
 	font-size: 14px;
@@ -304,7 +304,7 @@
 	display: inline-block;
     padding: 10px 15px 0px;
     background-color: #f2f2f2f2;
-    border-radius: 6px;
+    border-radius: var(--box-radius, 8px);
 }
 .order-detail-content .cart_section_title {
 	font-size: 14px;
@@ -670,7 +670,7 @@
 #order-opc select {
 	background-color: #fff;
 	height: 40px;
-	border-radius: 4px;
+	border-radius: var(--field-radius, 8px);
 	padding: 3px 5px;
 	color: #333;
 	border: 1px solid #d6d4d4;

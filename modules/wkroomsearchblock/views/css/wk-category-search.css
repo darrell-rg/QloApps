@@ -23,6 +23,7 @@
 .header-rmsearch-wrapper {
   background: #1A4060;
   box-shadow: 0 2px 6px 0 rgba(0,0,0,0.16);
+  border-radius: var(--box-radius, 8px);
   padding: 15px 20px;}
   .header-rmsearch-wrapper .filter_header {
     font-size: 14px;

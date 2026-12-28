@@ -92,7 +92,7 @@
           font-weight: 600;
           color: #333333;
           text-align: center;
-          border-radius: 4px;}
+          border-radius: var(--field-radius, 8px);}
           .rm_qty_cont .qty_count, .rm_qty_cont .qty_direction a {
             border: 1px solid #999999;
             box-shadow: 0 1px 0 0 rgb(0 0 0 / 13%);}
@@ -120,7 +120,7 @@
     .booking_occupancy_wrapper .children_ages select {
       background-color: #fff;
       height: 37px;
-      border-radius: 4px;
+      border-radius: var(--field-radius, 8px);
       padding: 3px 5px;
       font-size: 12px;
       color: #333;
