@@ -187,12 +187,12 @@
         font-size: 13px;
         text-transform: uppercase;
         border: none;
-        border-radius: 4px;
+        border-radius: var(--btn-radius, 50px);
         min-height: 55px;}
       .submit_occupancy_btn {
         background-color: #1292FF;
         border: none;
-        border-radius: 4px;}
+        border-radius: var(--btn-radius, 50px);}
 
 
 /* occupancy  */

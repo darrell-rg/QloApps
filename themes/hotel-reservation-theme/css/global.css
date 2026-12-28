@@ -1624,6 +1624,15 @@ textarea.input-lg, .input-group-lg > textarea.form-control,
   .form-horizontal .control-label {
     text-align: right; } }
 
+/* Corner radius shared by every action button. Lower it (e.g. 6px) for a
+   softer rounded-rectangle look; 50px gives a full pill shape. */
+:root {
+  --btn-radius: 50px; }
+
+/* Buttons joined to a text input stay square so they line up with it. */
+.input-group-btn > .btn {
+  border-radius: 0; }
+
 .btn {
   display: inline-block;
   padding: 6px 12px;
@@ -1635,7 +1644,7 @@ textarea.input-lg, .input-group-lg > textarea.form-control,
   vertical-align: middle;
   cursor: pointer;
   border: 1px solid transparent;
-  border-radius: 0px;
+  border-radius: var(--btn-radius, 50px);
   white-space: nowrap;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -1805,7 +1814,7 @@ textarea.input-lg, .input-group-lg > textarea.form-control,
   padding: 10px 16px;
   font-size: 17px;
   line-height: 1.33;
-  border-radius: 6px; }
+  border-radius: var(--btn-radius, 50px); }
 
 .btn-sm, .btn-group-sm > .btn,
 .btn-xs,
@@ -1813,7 +1822,7 @@ textarea.input-lg, .input-group-lg > textarea.form-control,
   padding: 5px 10px;
   font-size: 12px;
   line-height: 1.5;
-  border-radius: 3px; }
+  border-radius: var(--btn-radius, 50px); }
 
 .btn-xs, .btn-group-xs > .btn {
   padding: 1px 5px; }
@@ -6244,11 +6253,12 @@ span.exclusive {
   border-color: #379BF0;
   padding: 0;
   text-shadow: 1px 1px rgba(0, 0, 0, 0.24);
-  -moz-border-radius: 0;
-  -webkit-border-radius: 0;
-  border-radius: 0; }
+  -moz-border-radius: var(--btn-radius, 50px);
+  -webkit-border-radius: var(--btn-radius, 50px);
+  border-radius: var(--btn-radius, 50px); }
   .button.button-small span {
     display: block;
+    border-radius: inherit;
     padding: 3px 8px 3px 8px;
     border: 1px solid;
     border-color: #379BF0; }
@@ -6268,6 +6278,7 @@ span.exclusive {
   color: #fff;
   /*padding: 0;*/
   font-weight: 400;
+  border-radius: var(--btn-radius, 50px);
   background: #379AEF;
   background-image: -webkit-gradient(linear, left 0%, left 100%, from(#379AEF), to(#2F85CE));
   background-image: -webkit-linear-gradient(top, #379AEF, 0%, #2F85CE, 100%);
@@ -6392,6 +6403,7 @@ span.exclusive {
 .button.exclusive-medium {
   font-size: 17px;
   padding: 0;
+  border-radius: var(--btn-radius, 50px);
   line-height: 21px;
   color: #333;
   font-weight: bold;
@@ -6400,6 +6412,7 @@ span.exclusive {
   text-shadow: 1px 1px white; }
   .button.exclusive-medium span {
     border: 1px solid;
+    border-radius: inherit;
     border-color: #fff;
     display: block;
     padding: 9px 10px 11px 10px;
@@ -6423,10 +6436,12 @@ span.exclusive {
   color: #fff;
   text-shadow: 1px 1px rgba(0, 0, 0, 0.2);
   padding: 0;
+  border-radius: var(--btn-radius, 50px);
   border: 1px solid;
   border-color: #0079b6 #006fa8 #012740 #006fa8; }
   .button.ajax_add_to_cart_button span {
     border: 1px solid;
+    border-radius: inherit;
     border-color: #06b2e6;
     padding: 10px 14px;
     display: block;
@@ -6448,10 +6463,12 @@ span.exclusive {
   color: #333;
   text-shadow: 1px 1px white;
   padding: 0;
+  border-radius: var(--btn-radius, 50px);
   border: 1px solid;
   border-color: #cacaca #b7b7b7 #9a9a9a #b7b7b7; }
   .button.lnk_view span {
     border: 1px solid;
+    border-radius: inherit;
     border-color: #fff;
     padding: 10px 14px;
     display: block;
@@ -7770,15 +7787,15 @@ div.star a:hover {
   margin: 0 0 20px; }
   .cart_navigation .button-medium {
     float: right;
-    -moz-border-radius: 4px;
-    -webkit-border-radius: 4px;
-    border-radius: 4px;
+    -moz-border-radius: var(--btn-radius, 50px);
+    -webkit-border-radius: var(--btn-radius, 50px);
+    border-radius: var(--btn-radius, 50px);
     font-size: 20px;
     line-height: 24px; }
     .cart_navigation .button-medium span {
-      -moz-border-radius: 4px;
-      -webkit-border-radius: 4px;
-      border-radius: 4px;
+      -moz-border-radius: inherit;
+      -webkit-border-radius: inherit;
+      border-radius: inherit;
       padding: 11px 15px 10px 15px; }
       @media (max-width: 992px) {
         .cart_navigation .button-medium span {
@@ -8602,7 +8619,7 @@ table.discount i {
     margin-top: 5px; }
     #pagenotfound .pagenotfound .buttons a.btn-primary {
       border: none;
-      border-radius: 2px;
+      border-radius: var(--btn-radius, 50px);
       font-size: 14px;
       padding: 15px 20px;
       font-weight: 600;
