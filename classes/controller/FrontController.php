@@ -640,7 +640,7 @@ class FrontControllerCore extends Controller
         ));
 
         $this->context->smarty->assign(array(
-            'css_files' => $this->css_files,
+            'css_files' => Media::addCssVersion($this->css_files),
             'js_files'  => ($this->getLayout() && (bool)Configuration::get('PS_JS_DEFER')) ? array() : $this->js_files
         ));
 
@@ -719,7 +719,7 @@ class FrontControllerCore extends Controller
         }
 
         $this->context->smarty->assign(array(
-            'css_files'      => $this->css_files,
+            'css_files'      => Media::addCssVersion($this->css_files),
             'js_files'       => ($this->getLayout() && (bool)Configuration::get('PS_JS_DEFER')) ? array() : $this->js_files,
             'js_defer'       => (bool)Configuration::get('PS_JS_DEFER'),
             'errors'         => $this->errors,

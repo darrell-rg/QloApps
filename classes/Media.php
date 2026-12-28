@@ -611,6 +611,51 @@ class MediaCore
     }
 
     /**
+     * Append a version to the URL of each local CSS file so browsers fetch a file again after it changes.
+     *
+     * The version is the file's last modification time. External files (URLs with a host), URLs that
+     * already carry a query string and files that cannot be found on disk are returned unchanged.
+     *
+     * @param array $css_files CSS files as URI => media type; the "lteIE9" entry holds a nested array
+     *
+     * @return array css_files with versioned URIs
+     */
+    public static function addCssVersion($css_files)
+    {
+        if (!is_array($css_files)) {
+            return $css_files;
+        }
+
+        $versioned_css_files = array();
+        foreach ($css_files as $uri => $media) {
+            if (is_array($media)) {
+                $versioned_css_files[$uri] = self::addCssVersion($media);
+                continue;
+            }
+
+            $url_data = parse_url($uri);
+            if (!is_array($url_data)
+                || !isset($url_data['path'])
+                || array_key_exists('host', $url_data)
+                || array_key_exists('query', $url_data)
+            ) {
+                $versioned_css_files[$uri] = $media;
+                continue;
+            }
+
+            $relative_path = Tools::str_replace_once(__PS_BASE_URI__, '/', $url_data['path']);
+            $version = (int) @filemtime(_PS_ROOT_DIR_.$relative_path);
+            if (!$version) {
+                $version = (int) @filemtime(_PS_CORE_DIR_.$relative_path);
+            }
+
+            $versioned_css_files[$version ? $uri.'?v='.$version : $uri] = $media;
+        }
+
+        return $versioned_css_files;
+    }
+
+    /**
      * Splits stylesheets that go beyond the IE limit of 4096 selectors
      *
      * @param array $compiled_css
