@@ -116,19 +116,11 @@
 																							{/if}
 																							<div id="customer-guest-detail-container" {if !$id_customer_guest_detail}style="display: none;"{/if}>
 																								<div class="row">
-																									<div class="required clearfix gender-line col-sm-2">
-																										<label>{l s='Social title'}</label>
-																										<select name="customer_guest_detail_gender" id="customer_guest_detail_gender">
-																											{foreach from=$genders key=k item=gender}
-																												<option value="{$gender->id_gender}"{if isset($smarty.post.customer_guest_detail_gender) && $smarty.post.customer_guest_detail_gender == $gender->id_gender || (isset($customer_guest_detail) && $customer_guest_detail.id_gender == $gender->id_gender)} selected="selected"{/if}>{$gender->name}</option>
-																											{/foreach}
-																										</select>
-																									</div>
-																									<div class="required form-group col-sm-5">
+																									<div class="required form-group col-sm-6">
 																										<label for="firstname">{l s='First name'} <sup>*</sup></label>
 																										<input type="text" class="text form-control validate is_required" id="customer_guest_detail_firstname" name="customer_guest_detail_firstname" data-validate="isName" data-maxSize="32"{if isset($smarty.post.customer_guest_detail_firstname) && $smarty.post.customer_guest_detail_firstname}  value="{$smarty.post.customer_guest_detail_firstname}"{elseif isset($customer_guest_detail) && $customer_guest_detail.firstname} value="{$customer_guest_detail.firstname}"{/if}/>
 																									</div>
-																									<div class="required form-group col-sm-5">
+																									<div class="required form-group col-sm-6">
 																										<label for="lastname">{l s='Last name'} <sup>*</sup></label>
 																										<input type="text" class="form-control validate is_required" id="customer_guest_detail_lastname" name="customer_guest_detail_lastname" data-validate="isName" data-maxSize="32"{if isset($smarty.post.customer_guest_detail_lastname) && $smarty.post.customer_guest_detail_lastname}  value="{$smarty.post.customer_guest_detail_lastname}"{elseif isset($customer_guest_detail) && $customer_guest_detail.lastname} value="{$customer_guest_detail.lastname}"{/if}/>
 																									</div>

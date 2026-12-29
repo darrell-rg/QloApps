@@ -79,19 +79,11 @@
 				<p class="required"><sup>*</sup>{l s='Required field'}</p>
 
 				<div class="row">
-					<div class="required clearfix gender-line col-sm-2">
-						<label>{l s='Social title'}</label>
-						<select name="id_gender" id="id_gender">
-							{foreach from=$genders key=k item=gender}
-								<option value="{$gender->id_gender}"{if isset($smarty.post.id_gender) && $smarty.post.id_gender == $gender->id_gender || (isset($guestInformations) && $guestInformations.id_gender == $gender->id_gender)} selected="selected"{/if}>{$gender->name}</option>
-							{/foreach}
-						</select>
-					</div>
-					<div class="required form-group col-sm-5">
+					<div class="required form-group col-sm-6">
 						<label for="firstname">{l s='First name'} <sup>*</sup></label>
 						<input type="text" class="text form-control validate" id="customer_firstname" name="customer_firstname" onblur="$('#firstname').val($(this).val());" data-validate="isName" value="{if isset($guestInformations) && isset($guestInformations.customer_firstname) && $guestInformations.customer_firstname}{$guestInformations.customer_firstname}{/if}" />
 					</div>
-					<div class="required form-group col-sm-5">
+					<div class="required form-group col-sm-6">
 						<label for="lastname">{l s='Last name'} <sup>*</sup></label>
 						<input type="text" class="form-control validate" id="customer_lastname" name="customer_lastname" onblur="$('#lastname').val($(this).val());" data-validate="isName" value="{if isset($guestInformations) && isset($guestInformations.customer_lastname) && $guestInformations.customer_lastname}{$guestInformations.customer_lastname}{/if}" />
 					</div>

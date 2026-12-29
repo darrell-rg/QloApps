@@ -60,17 +60,6 @@
             {block name='identity_form'}
                 <form action="{$link->getPageLink('identity', true)|escape:'html':'UTF-8'}" method="post" class="std">
                     <fieldset>
-                        <div class="clearfix">
-                            <label>{l s='Social title'}</label>
-                            <br />
-                            {foreach from=$genders key=k item=gender}
-                                <div class="radio-inline">
-                                    <label for="id_gender{$gender->id}" class="top">
-                                    <input type="radio" name="id_gender" id="id_gender{$gender->id}" value="{$gender->id|intval}" {if isset($smarty.post.id_gender) && $smarty.post.id_gender == $gender->id}checked="checked"{/if} />
-                                    {$gender->name}</label>
-                                </div>
-                            {/foreach}
-                        </div>
                         <div class="required form-group">
                             <label for="firstname" class="required">
                                 {l s='First name'}

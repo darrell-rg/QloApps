@@ -137,17 +137,6 @@
 								<label for="guest_email">{l s='Email address'} <sup>*</sup></label>
 								<input type="text" class="is_required validate form-control" data-validate="isEmail" id="guest_email" name="guest_email" value="{if isset($smarty.post.guest_email)}{$smarty.post.guest_email}{/if}" />
 							</div>
-							<div class="cleafix gender-line">
-								<label>{l s='Title'}</label>
-								{foreach from=$genders key=k item=gender}
-									<div class="radio-inline">
-										<label for="id_gender{$gender->id}" class="top">
-											<input type="radio" name="id_gender" id="id_gender{$gender->id}" value="{$gender->id}"{if isset($smarty.post.id_gender) && $smarty.post.id_gender == $gender->id} checked="checked"{/if} />
-											{$gender->name}
-										</label>
-									</div>
-								{/foreach}
-							</div>
 							<div class="required form-group">
 								<label for="firstname">{l s='First name'} <sup>*</sup></label>
 								<input type="text" class="is_required validate form-control" data-validate="isName" id="firstname" name="firstname" value="{if isset($smarty.post.firstname)}{$smarty.post.firstname}{/if}" />
@@ -475,18 +464,6 @@
 				{/block}
 				<div class="account_creation">
 					<h3 class="page-subheading">{l s='Your personal information'}</h3>
-					<div class="clearfix">
-						<label>{l s='Title'}</label>
-						<br />
-						{foreach from=$genders key=k item=gender}
-							<div class="radio-inline">
-								<label for="id_gender{$gender->id}" class="top">
-									<input checked="" type="radio" name="id_gender" id="id_gender{$gender->id}" value="{$gender->id}" {if isset($smarty.post.id_gender) && $smarty.post.id_gender == $gender->id}checked="checked"{/if} />
-								{$gender->name}
-								</label>
-							</div>
-						{/foreach}
-					</div>
 					<div class="required form-group">
 						<label for="customer_firstname">{l s='First name'} <sup>*</sup></label>
 						<input onkeyup="$('#firstname').val(this.value);" type="text" class="is_required validate form-control" data-validate="isName" id="customer_firstname" name="customer_firstname" value="{if isset($smarty.post.customer_firstname)}{$smarty.post.customer_firstname}{/if}" />
