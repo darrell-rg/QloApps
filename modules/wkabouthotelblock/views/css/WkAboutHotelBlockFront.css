@@ -30,6 +30,10 @@
     width: 100%;
     height: 100%;
 }
+/* the description is typed as plain text: keep its line breaks and blank lines as paragraphs */
+#hotelInteriorBlock .home_block_description {
+    white-space: pre-line;
+}
 .interiorbox {
    position: relative;
    width: 100%;
