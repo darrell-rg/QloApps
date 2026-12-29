@@ -1,0 +1,41 @@
+/* Room Day Chart: one column per room, one row per night */
+.room-chart-controls { margin-bottom: 12px; }
+.room-chart-controls > * { margin: 0 6px 6px 0; vertical-align: middle; }
+.room-chart-controls label { margin-left: 8px; font-weight: 600; }
+.room-chart-controls .form-control { display: inline-block; width: auto; }
+.room-chart-legend { margin-bottom: 12px; color: #555; }
+.room-chart-key { display: inline-block; width: 14px; height: 14px; margin: 0 4px 0 12px; border-radius: 3px; vertical-align: -2px; }
+.room-chart-key:first-child { margin-left: 0; }
+.room-chart-note { display: block; margin-top: 6px; font-size: 12px; color: #777; }
+.room-chart-scroll { max-height: 75vh; overflow: auto; border: 1px solid #d3d8db; border-radius: 4px; }
+.room-chart { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: #fff; }
+.room-chart th, .room-chart td { height: 30px; padding: 0 8px; border-right: 1px solid #e6e9eb; border-bottom: 1px solid #e6e9eb; font-size: 12px; }
+.room-chart thead th { position: sticky; top: 0; z-index: 3; padding: 8px; background: #f4f6f7; text-align: center; border-bottom: 2px solid #c7ced2; }
+.room-chart .room-chart-date { position: sticky; left: 0; z-index: 2; width: 118px; background: #f9fafb; font-weight: 600; text-align: left; white-space: nowrap; }
+.room-chart thead .room-chart-date { z-index: 4; background: #f4f6f7; }
+.room-chart .room-chart-count { width: 70px; text-align: center; color: #666; background: #f9fafb; }
+.room-chart-room { display: block; font-size: 14px; font-weight: 700; color: #222; }
+.room-chart-type { display: block; font-weight: 400; color: #777; }
+.room-chart-room-inactive { opacity: .55; }
+.room-chart-weekend .room-chart-date, .room-chart-weekend .room-chart-free { background: #f1f4f6; }
+.room-chart-month-start > * { border-top: 2px solid #9aa5ac; }
+.room-chart-month { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #2a7ab0; line-height: 12px; }
+.room-chart-month-start .room-chart-date { height: 42px; }
+.room-chart-today .room-chart-date { background: #fff3c4; }
+.room-chart-today .room-chart-free { background: #fffbe8; }
+.room-chart-today-tag { padding: 1px 6px; border-radius: 8px; background: #e0a800; color: #fff; font-size: 10px; text-transform: uppercase; }
+.room-chart .room-chart-stay { padding: 2px 3px; vertical-align: top; }
+.room-chart-stay .room-chart-stay-inner { height: 100%; }
+/* the template limits the height to the nights of the stay, so a one-night stay keeps its row short */
+.room-chart-stay-inner { min-height: 24px; padding: 4px 6px; border-radius: 5px; overflow: hidden; line-height: 16px; }
+.room-chart-stay-inner a { display: block; font-size: 13px; font-weight: 700; color: inherit; text-decoration: underline; }
+.room-chart-stay-dates, .room-chart-stay-meta, .room-chart-warning { display: block; }
+.room-chart-stay-meta { opacity: .85; }
+.room-chart-warning { font-weight: 700; color: #b30000; }
+.room-chart-reserved .room-chart-stay-inner, .room-chart-key.room-chart-reserved { background: #cfe5f7; color: #0d3c5f; }
+.room-chart-in-house .room-chart-stay-inner, .room-chart-key.room-chart-in-house { background: #c9ecd0; color: #174a23; }
+.room-chart-departed .room-chart-stay-inner, .room-chart-key.room-chart-departed { background: #e3e5e7; color: #444; }
+.room-chart-blocked .room-chart-stay-inner, .room-chart-key.room-chart-blocked { background: repeating-linear-gradient(45deg, #f3dede, #f3dede 6px, #fbeeee 6px, #fbeeee 12px); color: #7a2222; }
+/* a stay that started before the first row or ends after the last one has no rounded end */
+.room-chart-open-top .room-chart-stay-inner { border-top-left-radius: 0; border-top-right-radius: 0; }
+.room-chart-open-bottom .room-chart-stay-inner { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
