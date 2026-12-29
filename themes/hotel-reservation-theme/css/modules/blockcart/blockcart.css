@@ -175,7 +175,10 @@
   height: auto;
   background: #484848;
   color: #fff;
-  width: 355px; }
+  width: 355px;
+  /* rounded like the other boxes; overflow clips the darker totals and button strips to the corners */
+  border-radius: var(--box-radius, 8px);
+  overflow: hidden; }
   /*@media (max-width: 480px) {
     #header .cart_block {
       width: 100%; } }*/
