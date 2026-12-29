@@ -180,5 +180,31 @@ $(document).ready(function(){
         });
     };
 
+    // swipe left or right on the open photo (or the dark area around it) for the next or previous one
+    var swipeStart = null;
+    $(document).on('touchstart.htlGallery', '.htl-gallery-fancybox, .htl-light-fancybox, .htl-gallery-overlay', function(e) {
+        var touches = e.originalEvent.touches;
+        swipeStart = touches && touches.length === 1 ? {x: touches[0].clientX, y: touches[0].clientY} : null;
+    });
+    $(document).on('touchend.htlGallery touchcancel.htlGallery', '.htl-gallery-fancybox, .htl-light-fancybox, .htl-gallery-overlay', function(e) {
+        var start = swipeStart;
+        swipeStart = null;
+        var touch = e.originalEvent.changedTouches && e.originalEvent.changedTouches[0];
+        if (!start || !touch || e.type === 'touchcancel' || !$.fancybox.isOpen || ($.fancybox.group || []).length < 2) {
+            return;
+        }
+        var moveX = touch.clientX - start.x;
+        var moveY = touch.clientY - start.y;
+        // a mostly horizontal move of at least 40px, so taps and vertical scrolls are left alone
+        if (Math.abs(moveX) < 40 || Math.abs(moveX) < Math.abs(moveY) * 1.5) {
+            return;
+        }
+        if ((moveX < 0) !== !!language_is_rtl) {
+            $.fancybox.next();
+        } else {
+            $.fancybox.prev();
+        }
+    });
+
     $('.htlInterior-owlCarousel .owl-carousel').interiorBoxGallery({thumbs: true});
 });

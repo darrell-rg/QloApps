@@ -135,6 +135,8 @@ html body .htl-gallery-fancybox .fancybox-skin { padding: 0 !important; backgrou
 html body .htl-gallery-fancybox .fancybox-outer, html body .htl-gallery-fancybox .fancybox-inner { border-radius: 5px; overflow: hidden; }
 /* cover: on a narrow upright screen the frame is taller than the photo, which then fills it */
 html body .htl-gallery-fancybox .fancybox-image { border-radius: 5px; object-fit: cover; }
+/* sideways swipes change the photo, so the browser only handles vertical scrolling and pinch zoom here */
+html body .htl-gallery-fancybox, html body .htl-light-fancybox { touch-action: pan-y pinch-zoom; }
 html body .htl-light-fancybox .fancybox-title-outside-wrap { position: static; display: table; width: auto; margin: 14px auto 0; padding: 6px 20px; border-radius: 16px; background: #2b2b2b; font-size: 13px; font-weight: 700; line-height: 1.4; color: #fff; text-align: center; }
 html body .htl-gallery-fancybox .fancybox-title-outside-wrap { position: static; display: table; width: auto; margin: 14px auto 0; padding: 6px 20px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 16px; background: #111; font-size: 13px; font-weight: 700; line-height: 1.4; color: #fff; text-align: center; }
 .htl-gal-thumbs { position: fixed; left: 0; right: 0; bottom: 49px; z-index: 8040; display: flex; align-items: center; gap: 16px; padding: 0 28px; }
