@@ -125,14 +125,31 @@
 
 						{elseif $QLO_HEADER_MEDIA_TYPE == $QLO_HEADER_MEDIA_TYPE_VIDEO}
 							{assign var='singleVid' value=$headerMediaItems[0]}
+							{* Optional companions of an uploaded video, stored next to it under the same name:
+								 <name>-poster.jpg is shown until the video plays, <name>-mobile.mp4 is used on small screens *}
+							{assign var='vidPoster' value=''}
+							{assign var='vidMobile' value=''}
+							{if $singleVid.source_type != 'url' && $singleVid.name|substr:0:4 != 'http' && $singleVid.name|substr:0:2 != '//'}
+								{assign var='vidBase' value=$singleVid.name|regex_replace:'/\.[^.]+$/':''}
+								{if file_exists("`$smarty.const._PS_IMG_DIR_`hotel_header_media/`$vidBase`-poster.jpg")}
+									{assign var='vidPoster' value="`$smarty.const._PS_IMG_`hotel_header_media/`$vidBase`-poster.jpg"}
+								{/if}
+								{if file_exists("`$smarty.const._PS_IMG_DIR_`hotel_header_media/`$vidBase`-mobile.mp4")}
+									{assign var='vidMobile' value="`$smarty.const._PS_IMG_`hotel_header_media/`$vidBase`-mobile.mp4"}
+								{/if}
+							{/if}
 							<div class="header-media-layer header-video-layer">
 								<video class="header-bg-video"
 									style="width: 100%;object-fit: cover;"
 									autoplay
 									loop
 									muted
-									preload="auto"
+									preload="metadata"
+									{if $vidPoster}poster="{$link->getMediaLink($vidPoster)|escape:'html':'UTF-8'}"{/if}
 									playsinline>
+									{if $vidMobile}
+										<source src="{$link->getMediaLink($vidMobile)|escape:'html':'UTF-8'}" media="(max-width: 767px)" type="video/mp4">
+									{/if}
 									{if $singleVid.source_type == 'url' || $singleVid.name|substr:0:4 == 'http' || $singleVid.name|substr:0:2 == '//'}
 										<source src="{$singleVid.name|escape:'html':'UTF-8'}"
 												type="{if isset($singleVid.mime_type)}{$singleVid.mime_type|escape:'html':'UTF-8'}{else}video/mp4{/if}">
