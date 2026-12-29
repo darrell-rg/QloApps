@@ -23,6 +23,9 @@
 
 class AdminAboutHotelBlockSettingController extends ModuleAdminController
 {
+    /** Longest side, in pixels, of a stored interior image */
+    const INTERIOR_IMAGE_MAX_SIDE = 1600;
+
     protected $position_identifier = 'id_interior_image_to_move';
     public function __construct()
     {
@@ -239,7 +242,7 @@ class AdminAboutHotelBlockSettingController extends ModuleAdminController
                         $this->l('Maximum image size: %1s'),
                         Tools::formatBytes(Tools::getMaxUploadSize())
                     ),
-                    'desc' => $this->l('Recommended resolution: 720 x 360 pixels.'),
+                    'desc' => $this->l('The image keeps its proportions and is stored at up to 1600 pixels on its longest side.'),
                 ),
                 array(
                     'type' => 'switch',
@@ -304,12 +307,17 @@ class AdminAboutHotelBlockSettingController extends ModuleAdminController
                 } while ((bool)Tools::file_get_contents(
                     $this->context->link->getMediaLink(_MODULE_DIR_.$this->module->name.'/views/img/hotel_interior/'.$tmp_name.'.jpg')
                 ));
-                ImageManager::resize(
+                // keep the photo's own proportions: a fixed 720 x 360 box pads upright photos with white
+                list($imgWidth, $imgHeight) = $this->getInteriorImageSize($file['tmp_name']);
+                if (!ImageManager::resize(
                     $file['tmp_name'],
                     _PS_MODULE_DIR_.$this->module->name.'/views/img/hotel_interior/'.$tmp_name.'.jpg',
-                    720,
-                    360
-                );
+                    $imgWidth,
+                    $imgHeight
+                )) {
+                    $this->errors[] = $this->l('The image could not be saved. Try a smaller image.');
+                    return;
+                }
 
                 $objHtlInteriorImg->name = $tmp_name;
             }
@@ -439,5 +447,42 @@ class AdminAboutHotelBlockSettingController extends ModuleAdminController
         );
         $this->addJS(_MODULE_DIR_.$this->module->name.'/views/js/WkAboutHotelBlockAdmin.js');
         $this->addCSS(_MODULE_DIR_.'wkabouthotelblock/views/css/WkAboutHotelBlockAdmin.css');
+    }
+
+    /**
+     * Get the size at which an uploaded interior image is stored.
+     *
+     * The image keeps its proportions and is scaled down so that its longest side is at most
+     * INTERIOR_IMAGE_MAX_SIDE pixels. An image turned by its EXIF orientation is measured as displayed.
+     *
+     * @param string $filePath path of the uploaded image
+     * @return array width and height in pixels, or two nulls if the image cannot be measured
+     */
+    protected function getInteriorImageSize($filePath)
+    {
+        $size = @getimagesize($filePath);
+        if (!$size || !$size[0] || !$size[1]) {
+            return array(null, null);
+        }
+
+        $width = (int) $size[0];
+        $height = (int) $size[1];
+        if (function_exists('exif_read_data') && function_exists('mb_strtolower')) {
+            $exif = @exif_read_data($filePath);
+            if ($exif && isset($exif['Orientation']) && in_array((int) $exif['Orientation'], array(6, 8))) {
+                $width = (int) $size[1];
+                $height = (int) $size[0];
+            }
+        }
+
+        // the longest side is set exactly, the other follows from the proportions
+        if ($width >= $height) {
+            $storedWidth = min($width, self::INTERIOR_IMAGE_MAX_SIDE);
+
+            return array($storedWidth, max(1, (int) round($height * $storedWidth / $width)));
+        }
+        $storedHeight = min($height, self::INTERIOR_IMAGE_MAX_SIDE);
+
+        return array(max(1, (int) round($width * $storedHeight / $height)), $storedHeight);
     }
 }

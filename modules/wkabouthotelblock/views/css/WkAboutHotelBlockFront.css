@@ -125,31 +125,12 @@
 .htlInterior-owlCarousel .owl-dots .owl-dot.active span {
     background: #333;
 }
-/* touch screens have no hover, so always show the zoom badge */
-@media (hover: none) {
-    #hotelInteriorBlock .interiorbox::after {
-        content: "\f00e";
-        font-family: "FontAwesome";
-        position: absolute;
-        right: 8px;
-        top: 8px;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        background: rgba(0, 0, 0, .45);
-        color: #fff;
-        font-size: 14px;
-        line-height: 28px;
-        text-align: center;
-        pointer-events: none;
-    }
-}
-
 /* gallery lightbox: square photo, dark overlay, thumbnail strip with round prev/next at the bottom */
 html body .htl-gallery-fancybox .fancybox-skin, html body .htl-light-fancybox .fancybox-skin { border-radius: 5px; }
 html body .htl-gallery-fancybox .fancybox-skin { padding: 0 !important; background: transparent; border-radius: 5px; box-shadow: none; }
 html body .htl-gallery-fancybox .fancybox-outer, html body .htl-gallery-fancybox .fancybox-inner { border-radius: 5px; overflow: hidden; }
-html body .htl-gallery-fancybox .fancybox-image { border-radius: 5px; }
+/* cover: on a narrow upright screen the frame is taller than the photo, which then fills it */
+html body .htl-gallery-fancybox .fancybox-image { border-radius: 5px; object-fit: cover; }
 html body .htl-light-fancybox .fancybox-title-outside-wrap { position: static; display: table; width: auto; margin: 14px auto 0; padding: 6px 20px; border-radius: 16px; background: #2b2b2b; font-size: 13px; font-weight: 700; line-height: 1.4; color: #fff; text-align: center; }
 html body .htl-gallery-fancybox .fancybox-title-outside-wrap { position: static; display: table; width: auto; margin: 14px auto 0; padding: 6px 20px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 16px; background: #111; font-size: 13px; font-weight: 700; line-height: 1.4; color: #fff; text-align: center; }
 .htl-gal-thumbs { position: fixed; left: 0; right: 0; bottom: 49px; z-index: 8040; display: flex; align-items: center; gap: 16px; padding: 0 28px; }

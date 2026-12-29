@@ -52,13 +52,7 @@
                                             <div class="interiorboxInner">
                                                 <img src="{$link->getMediaLink("`$module_dir|escape:'htmlall':'UTF-8'`views/img/hotel_interior/`$img_name['name']|escape:'htmlall':'UTF-8'`.jpg")}" class="interiorImg" alt="{$img_name['display_name']|escape:'htmlall':'UTF-8'}">
                                             </div>
-                                            <div class="interiorHoverBlockWrapper">
-                                                <div class="interiorHoverPrimaryBlock">
-                                                    <div class="interiorHoverSecondaryBlock">
-                                                        <i class="icon-search-plus"></i>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            <div class="interiorHoverBlockWrapper"></div>
                                         </div>
                                     {if $smarty.foreach.intImg.iteration%4 == 0 || $smarty.foreach.intImg.last}
                                     </div>

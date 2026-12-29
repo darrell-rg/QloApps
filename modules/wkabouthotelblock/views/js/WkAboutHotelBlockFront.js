@@ -114,6 +114,12 @@ $(document).ready(function(){
                 width = maxW;
                 height = width / ratio;
             }
+            // a wide photo on a narrow upright screen would be a thin strip: give it a taller
+            // frame (4:5 at most), which the photo then fills, cropped at the sides
+            if (smallW && window.innerHeight > window.innerWidth) {
+                width = maxW;
+                height = Math.max(height, Math.min(maxH, maxW * 1.25));
+            }
             this.width = Math.round(width);
             this.height = Math.round(height);
         },
