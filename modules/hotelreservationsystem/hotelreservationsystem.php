@@ -600,6 +600,7 @@ class HotelReservationSystem extends Module
             'WK_CONTENT_HEADER_BLOCK',
             'WK_HOTEL_HEADER_IMAGE',
             'WK_ALLOW_ADVANCED_PAYMENT',
+            'WK_ADVANCED_PAYMENT_ONLY',
             'WK_ADVANCED_PAYMENT_GLOBAL_MIN_AMOUNT',
             'WK_ADVANCED_PAYMENT_INC_TAX',
             'WK_GOOGLE_ACTIVE_MAP',

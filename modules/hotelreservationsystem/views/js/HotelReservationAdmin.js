@@ -859,14 +859,17 @@ $(document).ready(function() {
     });
 
     if (parseInt($("input[name='WK_ALLOW_ADVANCED_PAYMENT']:checked").val()) == 0) {
+        $("input[name='WK_ADVANCED_PAYMENT_ONLY']").closest('.form-group').hide();
         $("input[name='WK_ADVANCED_PAYMENT_GLOBAL_MIN_AMOUNT']").closest('.form-group').hide();
         $("input[name='WK_ADVANCED_PAYMENT_INC_TAX']").closest('.form-group').hide();
     }
     $("input[name='WK_ALLOW_ADVANCED_PAYMENT']").on('change', function () {
         if (parseInt($(this).val())) {
+            $("input[name='WK_ADVANCED_PAYMENT_ONLY']").closest('.form-group').show();
             $("input[name='WK_ADVANCED_PAYMENT_GLOBAL_MIN_AMOUNT']").closest('.form-group').show();
             $("input[name='WK_ADVANCED_PAYMENT_INC_TAX']").closest('.form-group').show();
         } else {
+            $("input[name='WK_ADVANCED_PAYMENT_ONLY']").closest('.form-group').hide();
             $("input[name='WK_ADVANCED_PAYMENT_GLOBAL_MIN_AMOUNT']").closest('.form-group').hide();
             $("input[name='WK_ADVANCED_PAYMENT_INC_TAX']").closest('.form-group').hide();
         }

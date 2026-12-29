@@ -1,6 +1,23 @@
 
 {if isset($advance_payment_active)}
 	<div class="opc_advance_payment_block">
+		{if isset($advance_payment_only) && $advance_payment_only}
+			{* full payment is not offered: show what is paid now and what remains due *}
+			<p class="block-small-header">{l s='PARTIAL PAYMENT'}</p>
+			<div class="row adv_payment_only">
+				<div class="col-sm-12 col-xs-12">
+					<p>{l s='A partial payment is required to confirm your booking.'} {l s='This payment is non-refundable.'}</p>
+					<div class="partial_subcont">
+						<span class="partial_txt">{l s='Advance Payment Amount'} - </span>
+						<span class="partial_min_cost">{displayPrice price=$advPaymentAmount}</span>
+					</div>
+					<div class="partial_subcont">
+						<span class="partial_txt">{l s='Due Amount'} - </span>
+						<span class="partial_min_cost">{displayPrice price=$dueAmount}</span>
+					</div>
+				</div>
+			</div>
+		{else}
 		<p class="block-small-header">{l s='PAYMENT TYPES'}</p>
 		<div class="row adv_payment_type_form">
 		{block name='order_opc_advanced_payment_option_form'}
@@ -45,5 +62,6 @@
 				</form>
 			{/block}
 		</div>
+		{/if}
 	</div>
 {/if}

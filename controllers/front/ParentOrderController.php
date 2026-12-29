@@ -127,7 +127,39 @@ class ParentOrderControllerCore extends FrontController
             }
         }
 
+        $this->selectAdvancePaymentIfOnlyOption();
+
         $this->context->smarty->assign('back', Tools::safeOutput(Tools::getValue('back')));
+    }
+
+    /**
+     * Select advance payment for the current cart when full payment is not offered.
+     *
+     * Applies when the "Advance payment only" setting is on and advance payment is available
+     * for the cart. The payment modules read the cart's is_advance_payment flag to decide the
+     * amount to charge, so the flag is set here, before any checkout step is processed.
+     *
+     * @return bool true if advance payment is the only payment type offered for the current cart
+     */
+    protected function selectAdvancePaymentIfOnlyOption()
+    {
+        if (!Configuration::get('WK_ADVANCED_PAYMENT_ONLY')
+            || !Validate::isLoadedObject($this->context->cart)
+        ) {
+            return false;
+        }
+
+        $objAdvPayment = new HotelAdvancedPayment();
+        if (!$objAdvPayment->isAdvancePaymentAvailableForCurrentCart()) {
+            return false;
+        }
+
+        if (!$this->context->cart->is_advance_payment) {
+            $this->context->cart->is_advance_payment = 1;
+            $this->context->cart->save();
+        }
+
+        return true;
     }
 
     public function setMedia()
@@ -380,7 +412,9 @@ class ParentOrderControllerCore extends FrontController
             // For Advanced Payment work
             $objAdvPayment = new HotelAdvancedPayment();
             if ($objAdvPayment->isAdvancePaymentAvailableForCurrentCart()) {
-                if (Tools::isSubmit('submitAdvPayment')) {
+                // when advance payment is the only option, the customer's choice is not taken
+                $advancePaymentOnly = $this->selectAdvancePaymentIfOnlyOption();
+                if (!$advancePaymentOnly && Tools::isSubmit('submitAdvPayment')) {
                     if (Tools::getValue('payment_type') == Order::ORDER_PAYMENT_TYPE_ADVANCE) {
                         $this->context->cart->is_advance_payment = 1;
                     } else {
@@ -400,6 +434,7 @@ class ParentOrderControllerCore extends FrontController
                 $advPaymentAmount = $this->context->cart->getOrderTotal(true, Cart::ADVANCE_PAYMENT);
                 $this->context->smarty->assign(array(
                     'advance_payment_active'=> 1,
+                    'advance_payment_only' => $advancePaymentOnly,
                     'advPaymentAmount'=> $advPaymentAmount,
                     'dueAmount'=> ($this->context->cart->getOrderTotal() - $advPaymentAmount),
                 ));

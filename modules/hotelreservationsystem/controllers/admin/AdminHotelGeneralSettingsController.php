@@ -335,6 +335,23 @@ class AdminHotelGeneralSettingsController extends ModuleAdminController
                         ),
                         'hint' => $this->l('If No, Advance Payment functionality will be disabled'),
                     ),
+                    'WK_ADVANCED_PAYMENT_ONLY' => array(
+                        'title' => $this->l('Advance Payment Only'),
+                        'cast' => 'intval',
+                        'type' => 'bool',
+                        'default' => '0',
+                        'values' => array(
+                            array(
+                                'id' => 'active_on',
+                                'value' => 1,
+                            ),
+                            array(
+                                'id' => 'active_off',
+                                'value' => 0,
+                            ),
+                        ),
+                        'hint' => $this->l('If Yes, customers cannot choose full payment at checkout: they always pay the advance payment amount.'),
+                    ),
                     'WK_ADVANCED_PAYMENT_GLOBAL_MIN_AMOUNT' => array(
                         'title' => $this->l('Global Minimum Booking Amount'),
                         'hint' => $this->l('Enter Minimum amount to pay in percentage for booking aroom.'),
