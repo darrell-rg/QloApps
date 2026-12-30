@@ -1,0 +1,61 @@
+/* Room Calendar: one row per room, one column per day. A day column is 64px wide,
+   the same value as AdminRoomCalendarController::CELL_WIDTH. */
+.room-cal-panel { padding: 20px 24px !important; }
+
+.room-cal-controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.room-cal-title { margin: 0; font-size: 28px; font-weight: 600; color: #222; flex: 1 1 auto; }
+.room-cal-fields, .room-cal-nav { display: flex; align-items: center; gap: 8px; }
+.room-cal-field { height: 40px; padding: 0 14px; border: 1px solid #ddd; border-radius: 20px; background: #fff; color: #222; font-size: 14px; }
+.room-cal-btn, .room-cal-arrows { display: inline-flex; align-items: center; height: 40px; border: 1px solid #ddd; border-radius: 20px; background: #fff; }
+.bootstrap a.room-cal-btn, .room-cal-btn { padding: 0 18px; color: #222; font-weight: 600; }
+.room-cal-btn:hover, .room-cal-arrows a:hover { background: #f5f5f5; color: #222; text-decoration: none; }
+.room-cal-arrows a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 38px; border-radius: 20px; color: #222; font-size: 24px; line-height: 1; text-decoration: none; }
+
+.room-cal-scroll { overflow-x: auto; padding-bottom: 6px; }
+.room-cal { display: inline-block; min-width: 100%; }
+.room-cal-row { display: flex; align-items: stretch; }
+.room-cal-room { position: sticky; left: 0; z-index: 3; flex: 0 0 250px; width: 250px; display: flex; align-items: center; gap: 12px; padding-right: 12px; background: #fff; }
+.room-cal-room img, .room-cal-noimg { flex: 0 0 44px; width: 44px !important; height: 44px !important; max-width: none; border-radius: 8px; object-fit: cover; }
+.room-cal-noimg { display: flex; align-items: center; justify-content: center; background: #f0f0f0; color: #999; font-size: 20px; }
+.room-cal-room-text { min-width: 0; }
+.room-cal-room-name, .room-cal-room-type { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.room-cal-room-name { font-size: 15px; font-weight: 600; color: #222; }
+.room-cal-room-type { font-size: 12px; color: #777; }
+.room-cal-track { position: relative; flex: 0 0 auto; display: flex; }
+
+/* header: weekday above the day number, today in a filled circle */
+.room-cal-head { position: sticky; top: 0; z-index: 4; background: #fff; padding-bottom: 8px; }
+.room-cal-day { flex: 0 0 64px; width: 64px; text-align: center; }
+.room-cal-weekday { display: block; font-size: 12px; color: #777; }
+.room-cal-weekend .room-cal-weekday { color: #222; }
+.room-cal-daynum { display: inline-block; width: 30px; height: 30px; margin-top: 4px; border-radius: 50%; border: 2px solid transparent; line-height: 26px; font-size: 15px; font-weight: 600; color: #222; }
+.room-cal-month-start { border-color: #e31c5f; }
+.room-cal-today .room-cal-daynum { background: #e31c5f; border-color: #e31c5f; color: #fff; }
+
+/* one cell per day */
+.room-cal-cell { flex: 0 0 60px; width: 60px; height: 64px; margin: 4px 2px; border: 1px solid #ddd; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #222; }
+.room-cal-cell-blocked { background: #f7f7f7; color: #999; }
+.room-cal-cell-past { background: #fafafa; border-color: #eee; }
+.room-cal-row-inactive .room-cal-room { opacity: .6; }
+
+/* a stay: from the middle of the arrival day to just before the middle of the departure day */
+.bootstrap a.room-cal-bar, .room-cal-bar { position: absolute; top: 18px; z-index: 2; height: 36px; padding: 0 12px 0 4px; display: flex; align-items: center; gap: 8px; border-radius: 18px; color: #fff; overflow: hidden; white-space: nowrap; box-shadow: 0 0 0 2px #fff; }
+.bootstrap a.room-cal-bar:hover, .bootstrap a.room-cal-bar:focus { color: #fff; text-decoration: none; filter: brightness(1.25); }
+.room-cal-reserved { background: #222; }
+.room-cal-in-house { background: #1a7f4b; }
+.room-cal-departed { background: #8a8f98; }
+.room-cal-open-left { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.room-cal-open-right { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.room-cal-avatar { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .22); line-height: 28px; text-align: center; font-size: 13px; font-weight: 600; }
+.room-cal-guest { overflow: hidden; text-overflow: ellipsis; font-size: 14px; font-weight: 600; }
+.room-cal-warning { color: #ffd24d; }
+
+.room-cal-foot { margin-top: 4px; }
+.room-cal-count { flex: 0 0 64px; width: 64px; text-align: center; font-size: 12px; color: #777; line-height: 28px; }
+.room-cal-count-full { color: #1a7f4b; font-weight: 600; }
+
+.room-cal-legend { margin: 14px 0 0; color: #555; }
+.room-cal-key { display: inline-block; width: 26px; height: 12px; margin: 0 4px 0 12px; border-radius: 6px; vertical-align: middle; }
+.room-cal-key:first-child { margin-left: 0; }
+.room-cal-key-blocked { width: auto; height: auto; padding: 0 7px; border: 1px solid #ddd; background: #f7f7f7; color: #999; font-size: 11px; }
+.room-cal-note { display: block; margin-top: 6px; font-size: 12px; color: #777; }
