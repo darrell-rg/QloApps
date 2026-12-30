@@ -7,6 +7,7 @@
 
 /**
  * Read-only calendar of the rooms of one hotel: one row per room, one column per day.
+ * Free nights can be selected to open the Book Now page for that room type and those dates.
  */
 class AdminRoomCalendarController extends ModuleAdminController
 {
@@ -30,12 +31,13 @@ class AdminRoomCalendarController extends ModuleAdminController
     }
 
     /**
-     * Add the calendar's stylesheet.
+     * Add the calendar's stylesheet and script.
      */
     public function setMedia()
     {
         parent::setMedia();
         $this->addCSS(_MODULE_DIR_.$this->module->name.'/views/css/room-calendar.css');
+        $this->addJS(_MODULE_DIR_.$this->module->name.'/views/js/room-calendar.js');
     }
 
     /**
@@ -107,6 +109,7 @@ class AdminRoomCalendarController extends ModuleAdminController
             'cal_url_prev' => $baseUrl.'&cal_from='.date('Y-m-d', strtotime($dateFrom.' -'.$numDays.' day')),
             'cal_url_next' => $baseUrl.'&cal_from='.$dateTo,
             'cal_url_today' => $baseUrl.'&cal_from='.$today,
+            'cal_booking_url' => $this->context->link->getAdminLink('AdminHotelRoomsBooking'),
             'cal_order_url' => $this->context->link->getAdminLink('AdminOrders').'&vieworder&id_order=',
             'cal_status_checked_in' => HotelBookingDetail::STATUS_CHECKED_IN,
             'cal_status_checked_out' => HotelBookingDetail::STATUS_CHECKED_OUT,

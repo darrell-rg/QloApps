@@ -37,7 +37,7 @@
 		<div class="alert alert-warning">{l s='There are no rooms to show for this hotel.' mod='qloroomcalendar'}</div>
 	{else}
 		<div class="room-cal-scroll">
-			<div class="room-cal">
+			<div class="room-cal" data-booking-url="{$cal_booking_url|escape:'html':'UTF-8'}" data-id-hotel="{$cal_id_hotel|intval}">
 				<div class="room-cal-row room-cal-head">
 					<div class="room-cal-room"></div>
 					<div class="room-cal-track" style="width: {$cal_track_width|intval}px">
@@ -61,7 +61,7 @@
 								<span class="room-cal-room-type">{$room.room_type|escape:'html':'UTF-8'}{if $inactive} · {l s='Inactive' mod='qloroomcalendar'}{/if}</span>
 							</span>
 						</div>
-						<div class="room-cal-track" style="width: {$cal_track_width|intval}px">
+						<div class="room-cal-track" style="width: {$cal_track_width|intval}px" data-id-room-type="{$room.id_product|intval}" data-room="{$room.room_num|escape:'html':'UTF-8'}">
 							{foreach from=$cal_dates key=i item=day}
 								{assign var=night value=$row.nights[$i]}
 								{if $night == 'booked'}
@@ -71,7 +71,7 @@
 								{elseif $day.is_past}
 									<div class="room-cal-cell room-cal-cell-past"></div>
 								{else}
-									<div class="room-cal-cell room-cal-cell-free">{$cal_prices[$room.id_product][$i]|escape:'html':'UTF-8'}</div>
+									<div class="room-cal-cell room-cal-cell-free" data-date="{$day.date|escape:'html':'UTF-8'}" title="{l s='Click the first and the last night to book' mod='qloroomcalendar'}">{$cal_prices[$room.id_product][$i]|escape:'html':'UTF-8'}</div>
 								{/if}
 							{/foreach}
 							{foreach from=$row.bars item=bar}
@@ -99,12 +99,18 @@
 			</div>
 		</div>
 
+		<div class="room-cal-selection" hidden data-night="{l s='night' mod='qloroomcalendar'}" data-nights="{l s='nights' mod='qloroomcalendar'}">
+			<span class="room-cal-selection-text"><strong class="room-cal-selection-room"></strong> <span class="room-cal-selection-dates"></span> · <span class="room-cal-selection-nights"></span></span>
+			<a class="room-cal-selection-book" href="#">{l s='Book these dates' mod='qloroomcalendar'}</a>
+			<a class="room-cal-selection-clear" href="#" title="{l s='Clear the selection' mod='qloroomcalendar'}">&times;</a>
+		</div>
+
 		<p class="room-cal-legend">
 			<span class="room-cal-key room-cal-reserved"></span> {l s='Reserved' mod='qloroomcalendar'}
 			<span class="room-cal-key room-cal-in-house"></span> {l s='Checked in' mod='qloroomcalendar'}
 			<span class="room-cal-key room-cal-departed"></span> {l s='Checked out' mod='qloroomcalendar'}
 			<span class="room-cal-key room-cal-key-blocked"><s>$</s></span> {l s='Unavailable' mod='qloroomcalendar'}
-			<span class="room-cal-note">{l s='A bar runs from the arrival day to the departure day. Prices are for one night, before tax. Click a guest to open the order.' mod='qloroomcalendar'}</span>
+			<span class="room-cal-note">{l s='A bar runs from the arrival day to the departure day. Prices are for one night, before tax. Click a guest to open the order. To book, click the first and the last free night of a room, or drag across them.' mod='qloroomcalendar'}</span>
 		</p>
 	{/if}
 </div>

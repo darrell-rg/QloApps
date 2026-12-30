@@ -59,3 +59,15 @@
 .room-cal-key:first-child { margin-left: 0; }
 .room-cal-key-blocked { width: auto; height: auto; padding: 0 7px; border: 1px solid #ddd; background: #f7f7f7; color: #999; font-size: 11px; }
 .room-cal-note { display: block; margin-top: 6px; font-size: 12px; color: #777; }
+
+/* choosing free nights to book */
+.room-cal-cell-free { cursor: pointer; user-select: none; }
+.room-cal-cell-free:hover { border-color: #222; }
+.room-cal-cell-selected, .room-cal-cell-selected:hover { border: 2px solid #222; background: #f1f1f1; font-weight: 600; }
+.room-cal-selection { position: sticky; bottom: 12px; z-index: 5; display: flex; align-items: center; gap: 14px; width: max-content; max-width: 100%; margin: 12px auto 0; padding: 8px 8px 8px 20px; border-radius: 28px; background: #222; color: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.room-cal-selection[hidden] { display: none; }
+.room-cal-selection-text { font-size: 14px; }
+.bootstrap a.room-cal-selection-book, .room-cal-selection-book { padding: 8px 18px; border-radius: 20px; background: #e31c5f; color: #fff; font-weight: 600; text-decoration: none; }
+.bootstrap a.room-cal-selection-book:hover { background: #c81652; color: #fff; }
+.bootstrap a.room-cal-selection-clear, .room-cal-selection-clear { width: 32px; height: 32px; border-radius: 50%; color: #fff; font-size: 22px; line-height: 30px; text-align: center; text-decoration: none; }
+.bootstrap a.room-cal-selection-clear:hover { background: rgba(255, 255, 255, .15); color: #fff; }

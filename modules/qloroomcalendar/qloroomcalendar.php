@@ -27,7 +27,7 @@ class QloRoomCalendar extends Module
     {
         $this->name = 'qloroomcalendar';
         $this->tab = 'administration';
-        $this->version = '1.0.0';
+        $this->version = '1.1.0';
         $this->author = 'Refugio del Sol';
         $this->need_instance = 0;
         $this->bootstrap = true;
