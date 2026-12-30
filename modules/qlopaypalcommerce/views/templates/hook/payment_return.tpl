@@ -28,7 +28,6 @@
 		<p>
 			-{l s='Total Amount Paid' mod='qlopaypalcommerce'} <span class="price"> <strong>{$total_to_pay|escape:'html':'UTF-8'}</strong></span>
 			<br/>-{l s='An email has been sent with this information.' mod='qlopaypalcommerce'}
-			<br/><strong>-{l s='Your order will be sent as soon as possible.' mod='qlopaypalcommerce'}</strong>
 			<br/>-{l s='If you have questions, comments or concerns, please contact our' mod='qlopaypalcommerce'} <a href="{$link->getPageLink('contact', true)|escape:'htmlall':'UTF-8'}">{l s='expert customer support team' mod='qlopaypalcommerce'}</a>.
 		</p>
 	</div>
