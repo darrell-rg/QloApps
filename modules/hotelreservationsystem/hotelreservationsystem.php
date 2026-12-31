@@ -138,9 +138,40 @@ class HotelReservationSystem extends Module
         $this->smarty->assign(array(
             'phone' => Configuration::get('WK_CUSTOMER_SUPPORT_PHONE_NUMBER'),
             'email' => Configuration::get('WK_CUSTOMER_SUPPORT_EMAIL'),
+            'address' => $this->getPrimaryHotelAddressLine(),
         ));
 
         return $this->display(__FILE__, 'external-navigation-hook.tpl');
+    }
+
+    /**
+     * Address of the primary hotel on one line, for the navigation menu. The city, the postcode
+     * and the country are added only when the street line does not already name them.
+     *
+     * @return string Empty when no primary hotel or address is set
+     */
+    public function getPrimaryHotelAddressLine()
+    {
+        $address = HotelBranchInformation::getAddress((int) Configuration::get('WK_PRIMARY_HOTEL'));
+        if (!$address || !isset($address['address1'])) {
+            return '';
+        }
+
+        $parts = array_filter(array(trim((string) $address['address1']), trim((string) $address['address2'])));
+        $line = implode(', ', $parts);
+        $extras = array(
+            $address['city'],
+            $address['postcode'],
+            Country::getNameById((int) $this->context->language->id, (int) $address['id_country']),
+        );
+        foreach ($extras as $extra) {
+            $extra = trim((string) $extra);
+            if ($extra !== '' && stripos($line, $extra) === false) {
+                $line .= ($line !== '' ? ', ' : '').$extra;
+            }
+        }
+
+        return $line;
     }
 
     public function cartBookingDataForMail($order)

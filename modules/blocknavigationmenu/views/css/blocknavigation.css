@@ -88,3 +88,36 @@
 a.navigation-link:focus {
   outline: none;
 }
+
+/* address, telephone and email at the bottom of the menu */
+@media (min-width: 768px) {
+  .wk-nav-contact {
+    border-bottom: none;
+  }
+}
+
+#menu_cont .wk-nav-contact > li > a,
+#menu_cont .wk-nav-contact .wk-nav-address {
+  display: block;
+  position: relative;
+  /* !important: the theme forces a 13px side padding on menu links on phones */
+  padding: 8px 15px 8px 40px !important;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+#menu_cont .wk-nav-contact > li > a > i,
+#menu_cont .wk-nav-contact .wk-nav-address > i {
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  width: 16px;
+  text-align: center;
+  font-size: 16px;
+}
+
+#menu_cont .wk-nav-contact .wk-nav-address {
+  color: #333333;
+}
