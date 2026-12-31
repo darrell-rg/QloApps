@@ -437,10 +437,11 @@ $(document).ready(function() {
                 $('#daterange_value_from').toggleClass('date-step-active', !firstDateSelected);
                 $('#daterange_value_to').toggleClass('date-step-active', firstDateSelected);
             };
+            var singleMonthCalendar = $(window).width() < 768;
             $('#daterange_value').dateRangePicker({
                 startDate: $.datepicker.formatDate('dd-mm-yy', new Date()),
                 separator : ' to ',
-                singleMonth: $(window).width() < 768,
+                singleMonth: singleMonthCalendar,
                 showTopbar: true,
                 customTopBar: '<span class="search-date-hint"></span>',
                 hoveringTooltip: function(days) {
@@ -478,6 +479,18 @@ $(document).ready(function() {
                 $('#daterange_value_from').find('span').html($.datepicker.formatDate('dd-mm-yy', obj.date1));
                 $('#daterange_value_to').find('span').html(RangePickerCheckout);
                 showDateHint(true);
+                // one month on screen and the arrival is on one of the last two days of it:
+                // the departure is almost always in the next month, so show that one
+                var lastDayOfMonth = new Date(obj.date1.getFullYear(), obj.date1.getMonth() + 1, 0).getDate();
+                if (singleMonthCalendar && lastDayOfMonth - obj.date1.getDate() <= 1) {
+                    setTimeout(function() {
+                        var calendar = $('#daterange_value').siblings('.date-picker-wrapper');
+                        // only if the calendar still shows the month of the arrival
+                        if (calendar.find('.month1 .day.first-date-selected.toMonth').length) {
+                            calendar.find('.month1 .next').first().click();
+                        }
+                    }, 0);
+                }
             }).on('datepicker-change', function(event,obj){
                 $('#check_in_time').val($.datepicker.formatDate('yy-mm-dd', obj.date1));
                 $('#check_out_time').val($.datepicker.formatDate('yy-mm-dd', obj.date2));
