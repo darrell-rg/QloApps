@@ -1,0 +1,5 @@
+
+{message_txt}
+
+{shop_name} [/{shop_url}]
+
