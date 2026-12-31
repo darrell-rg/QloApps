@@ -428,9 +428,24 @@ $(document).ready(function() {
         }
 
         if (typeof(multiple_dates_input) != 'undefined' && multiple_dates_input) {
+            // guide the guest through the two clicks: a hint above the calendar, two months
+            // side by side on wide screens and the number of nights while hovering
+            var showDateHint = function(firstDateSelected) {
+                $('#daterange_value').siblings('.date-picker-wrapper').find('.search-date-hint').text(
+                    firstDateSelected ? select_checkout_txt : select_checkin_txt
+                );
+                $('#daterange_value_from').toggleClass('date-step-active', !firstDateSelected);
+                $('#daterange_value_to').toggleClass('date-step-active', firstDateSelected);
+            };
             $('#daterange_value').dateRangePicker({
                 startDate: $.datepicker.formatDate('dd-mm-yy', new Date()),
                 separator : ' to ',
+                singleMonth: $(window).width() < 768,
+                showTopbar: true,
+                customTopBar: '<span class="search-date-hint"></span>',
+                hoveringTooltip: function(days) {
+                    return days > 1 ? (days - 1) + ' ' + (days == 2 ? night_txt : nights_txt) : '';
+                },
                 setValue: function(s,s1,s2)
                 {
                     if (s1) {
@@ -444,7 +459,7 @@ $(document).ready(function() {
                         $('#daterange_value_to').find('span').html(s2);
                     } else {
                         $('#daterange_value_to').find('span').html(
-                            RangePickerCheckin
+                            RangePickerCheckout
                         );
                     }
                 },
@@ -457,8 +472,12 @@ $(document).ready(function() {
                 {
                     $(this).hide(10, cb);
                 }
-            }).on('datepicker-first-date-selected', function() {
+            }).on('datepicker-first-date-selected', function(event, obj) {
                 calendarFirstDateSelected = true;
+                // show the arrival date at once, the plugin only fills the fields after the second click
+                $('#daterange_value_from').find('span').html($.datepicker.formatDate('dd-mm-yy', obj.date1));
+                $('#daterange_value_to').find('span').html(RangePickerCheckout);
+                showDateHint(true);
             }).on('datepicker-change', function(event,obj){
                 $('#check_in_time').val($.datepicker.formatDate('yy-mm-dd', obj.date1));
                 $('#check_out_time').val($.datepicker.formatDate('yy-mm-dd', obj.date2));
@@ -466,8 +485,10 @@ $(document).ready(function() {
                 calendarFirstDateSelected = false;
             }).on('datepicker-open', function() {
                 $('#daterange_value').addClass('focused').focus();
+                showDateHint(false);
             }).on('datepicker-close', function() {
                 $('#daterange_value').removeClass('focused').blur();
+                $('#daterange_value_from, #daterange_value_to').removeClass('date-step-active');
             }).on('datepicker-closed', function() {
                 if (search_auto_focus_next_field && focusNextOnCalendarClose) {
                     if (is_occupancy_wise_search) {

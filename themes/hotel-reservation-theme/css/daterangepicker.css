@@ -101,3 +101,40 @@
         height: 32px;
     }
 }
+
+/* search bar: hint above the calendar and the field of the date being chosen */
+.date-picker-wrapper .drp_top-bar {
+    display: none;
+}
+.date-picker-wrapper.custom-topbar .drp_top-bar {
+    display: block;
+    min-height: 0;
+    padding: 2px 6px 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 8px;
+}
+.date-picker-wrapper .drp_top-bar .apply-btn {
+    display: none;
+}
+.date-picker-wrapper .search-date-hint {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+.date-picker-wrapper .gap {
+    visibility: hidden;
+}
+#search_hotel_block_form .input-date.date-step-active {
+    border: 2px solid #1292ff;
+    background-color: #eaf5ff;
+}
+.date-picker-wrapper .date-range-length-tip {
+    background-color: #333;
+    color: #fff;
+    border-radius: 4px;
+    padding: 2px 6px;
+    box-shadow: none;
+}
+.date-picker-wrapper .date-range-length-tip:after {
+    border-top-color: #333;
+}
